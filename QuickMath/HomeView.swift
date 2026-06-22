@@ -167,8 +167,7 @@ struct HomeView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\(Int(last.flourGrams))g flour · \(Int(last.waterGrams))g water")
                                 .font(.subheadline.weight(.medium))
-                            Text("Rise: \(last.riseHours, format: .number.precision(.fractionLength(1)))h" +
-                                 (last.peakHeight > 0 ? " · Peak: \(last.peakHeight, format: .number.precision(.fractionLength(1)))cm" : ""))
+                            Text("Rise: \(last.riseHours, format: .number.precision(.fractionLength(1)))h\(last.peakHeight > 0 ? " · Peak: \(last.peakHeight.formatted(.number.precision(.fractionLength(1))))cm" : "")")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
